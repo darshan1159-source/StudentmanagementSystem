@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Management System (Modern UI)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="badge">🎓</div>
+      <div class="heroText">
+        <h1>Student Management System</h1>
+        <p>Modern UI (Frontend). Data saved in LocalStorage.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="cardHeader">
+        <h2>Student Form</h2>
+        <div class="hint">Frontend only (LocalStorage)</div>
+      </div>
+
+      <form id="studentForm" class="form" autocomplete="off">
+        <div class="field">
+          <label for="roll">Roll No</label>
+          <input id="roll" type="number" placeholder="e.g., 101" min="1" required />
+        </div>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="e.g., Rahul" required />
+        </div>
+        <div class="field">
+          <label for="marks">Marks</label>
+          <input id="marks" type="number" placeholder="0 - 100" min="0" max="100" required />
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Add Student</button>
+          <button class="btn" type="button" id="resetBtn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="cardHeader">
+        <h2>Students</h2>
+
+        <div class="toolbar">
+          <div class="search">
+            <span class="icon">🔎</span>
+            <input id="search" type="text" placeholder="Search by roll or name..." />
+          </div>
+
+          <select id="sort">
+            <option value="rollAsc">Sort: Roll (ASC)</option>
+            <option value="rollDesc">Sort: Roll (DESC)</option>
+            <option value="marksDesc">Sort: Marks (DESC)</option>
+            <option value="marksAsc">Sort: Marks (ASC)</option>
+            <option value="nameAsc">Sort: Name (A→Z)</option>
+            <option value="nameDesc">Sort: Name (Z→A)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Roll</th>
+              <th>Name</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th class="right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="footerRow">
+        <div id="count" class="count">0 students</div>
+        <button class="btn danger" id="clearAll">Clear All</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>VS Code Tip:</span> use <code>Live Server</code> to run the UI.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
